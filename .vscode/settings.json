@@ -1,0 +1,98 @@
+{
+    // =============================================================================
+    // LaTeX Workshop 配置
+    // 默认使用 latexmk 调用 XeLaTeX + biber 完整编译，
+    // 并把中间产物输出到 build/ 目录，避免污染源码根目录。
+    // =============================================================================
+
+    "editor.formatOnSave": true,
+    "files.autoSave": "onWindowChange",
+
+    // -- LaTeX Workshop --
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.view.pdf.viewer": "tab",
+
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-xelatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "xelatex",
+            "command": "xelatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "--output-directory=%OUTDIR%",
+                "%DOCFILE%"
+            ]
+        }
+    ],
+
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (xelatex + biber)",
+            "tools": [
+                "latexmk"
+            ]
+        },
+        {
+            "name": "xelatex → biber → xelatex × 2",
+            "tools": [
+                "xelatex",
+                "biber",
+                "xelatex",
+                "xelatex"
+            ]
+        }
+    ],
+
+    // 自动清理的中间文件
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.idx",
+        "*.ind",
+        "*.lof",
+        "*.lot",
+        "*.out",
+        "*.toc",
+        "*.acn",
+        "*.acr",
+        "*.alg",
+        "*.glg",
+        "*.glo",
+        "*.gls",
+        "*.ist",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.snm",
+        "*.nav",
+        "*.synctex.gz",
+        "*.bcf",
+        "*.run.xml",
+        "*.xdv"
+    ],
+
+    // 保存时自动编译
+    "latex-workshop.latex.autoBuild.run": "onFileChange"
+}

@@ -1,0 +1,604 @@
+% =============================================================================
+% 重庆工商大学硕士学位论文 LaTeX 模板（示例版）
+% 本模板基于学校论文规范整理，仅含示例数据与占位文本，
+% 你可以放心地替换为自己的真实内容。
+% =============================================================================
+\documentclass[UTF8, a4paper, zihao=-4, twoside, openany, fontset=windows]{ctexbook}
+
+% -- 0. 图片支持 --
+\usepackage{graphicx}
+% 允许 [H] 强制浮动体位置
+\usepackage{float}
+% 数学公式支持
+\usepackage{amsmath}
+% 粗体数学符号支持
+\usepackage{bm}
+% 引号支持
+\usepackage{csquotes}
+% 绘图支持
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% 饼图支持
+\usepackage{pgf-pie}
+% 保证文本与紧随其后的浮动体不被拆散
+\usepackage{needspace}
+% 三线表支持
+\usepackage{booktabs}
+% 表格列居中支持
+\usepackage{array}
+% 跨行表格支持
+\usepackage{multirow}
+% 表格注释支持
+\usepackage{threeparttable}
+% 自定义列表标签支持
+\usepackage{enumitem}
+% 环境钩子支持
+\usepackage{etoolbox}
+% 图表标题格式设置
+\usepackage{caption}
+% 中文加粗
+\usepackage{ctex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareCaptionFont{heiti5}{\zihao{5}\heiti} % 定义五号黑体
+\captionsetup{
+    font=heiti5,
+    labelfont=heiti5,
+    textfont=heiti5,
+    labelsep=space % 标签与文字之间用空格分隔
+}
+\captionsetup[table]{font=heiti5}
+\captionsetup[figure]{font=heiti5}
+
+% -- 参考文献 --
+\usepackage[backend=biber,style=gb7714-2015,gbpub=false]{biblatex}
+\addbibresource{references.bib}
+
+% 设置参考文献标题格式为三号黑体居中（与章标题一致）
+\defbibheading{bibliography}[\bibname]{%
+    \chapter*{#1}%
+    \markboth{#1}{#1}%
+}
+
+% 设置参考文献正文为五号字体
+\renewcommand*{\bibfont}{\zihao{5}}
+% 设置参考文献标题为三号黑体
+\renewcommand{\bibname}{参考文献}
+
+% -- 1. 页面边距与版芯设置 --
+\usepackage{geometry}
+\geometry{
+    top=30mm,
+    bottom=25mm,
+    left=25mm,
+    right=25mm,
+    bindingoffset=10mm, % 装订线 10mm
+    headheight=16mm,    % 页眉 16mm
+    footskip=15mm       % 页脚边距 15mm
+}
+
+% -- 2. 字体与行距设置 --
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% 中文主字体为宋体，启用伪粗体
+\setCJKmainfont{SimSun}[AutoFakeBold=2.5]
+
+% 正文格式：小四号字，22 磅行距
+\newcommand{\mainbodyformat}{\fontsize{12pt}{22pt}\selectfont}
+
+% 表格内容格式：小五号宋体
+\newcommand{\tablefont}{\zihao{-5}}
+
+% 表注格式：六号宋体
+\newcommand{\tablenote}{\zihao{6}}
+
+% 图例说明格式：小五号宋体
+\newcommand{\legendfont}{\zihao{-5}}
+
+% 原生图表轴标题、刻度与图例格式：五号字
+\newcommand{\chartfont}{\zihao{5}}
+\pgfplotsset{
+    every axis/.append style={
+        label style={font=\chartfont},
+        tick label style={font=\chartfont},
+        legend style={font=\chartfont}
+    }
+}
+
+% 参考文献格式：五号字
+\newcommand{\reffont}{\zihao{5}}
+
+% -- 3. 标题格式设置 --
+% 允许页面底部留白，避免过度拉伸
+\raggedbottom
+
+% 减少对孤立标题的惩罚，允许标题更灵活放置
+\clubpenalty=150
+\widowpenalty=150
+\displaywidowpenalty=50
+
+\ctexset{
+    chapter = {
+        format = {\centering\zihao{3}\heiti\selectfont}, % 一级标题：三号黑体，居中
+        name = {第,章},
+        number = \arabic{chapter},
+        fixskip = true,
+        beforeskip = 1\baselineskip,
+        afterskip = 1\baselineskip
+    },
+    section = {
+        format = {\raggedright\zihao{4}\heiti\selectfont}, % 二级标题：四号黑体，居左
+        beforeskip = 0.5\baselineskip,
+        afterskip = 0.5\baselineskip
+    },
+    subsection = {
+        format = {\raggedright\zihao{-4}\heiti\selectfont}, % 三级标题：小四号黑体，居左
+        beforeskip = 11pt,
+        afterskip = 11pt
+    },
+    contentsname = {} % 不显示默认目录标题，手动添加
+}
+
+% -- 目录格式设置 --
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\fontsize{12pt}{22pt}\selectfont\songti}{\thecontentslabel\hspace{1em}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{section}[2em]{\fontsize{12pt}{22pt}\selectfont\songti}{\thecontentslabel\hspace{1em}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{subsection}[4em]{\fontsize{12pt}{22pt}\selectfont\songti}{\thecontentslabel\hspace{1em}}{}{\titlerule*[0.5pc]{.}\contentspage}
+
+% -- 4. 页眉页脚及文武线 --
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+% 页眉内容：偶数页居中校名，奇数页居中章名
+\fancyhead[CE]{\zihao{5}\songti 重庆工商大学硕士学位论文}
+\fancyhead[CO]{\zihao{5}\songti \leftmark}
+
+% 自定义文武线（上粗下细）
+\makeatletter
+\def\headrule{{\if@fancyplain\let\headrulewidth\plainheadrulewidth\fi
+    \hrule height 2pt width\headwidth % 上粗线 2pt
+    \vskip 0.5pt
+    \hrule height 1pt width\headwidth % 下细线 1pt
+    }}
+\makeatother
+
+% 页脚页码：小五号 Times New Roman，双面打印居两侧
+\fancyfoot[LE,RO]{\zihao{-5}\fontspec{Times New Roman}\thepage}
+
+% 让章节首页（plain 样式）也使用相同的页眉页脚
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[CE]{\zihao{5}\songti 重庆工商大学硕士学位论文}
+    \fancyhead[CO]{\zihao{5}\songti \leftmark}
+    \fancyfoot[LE,RO]{\zihao{-5}\fontspec{Times New Roman}\thepage}
+    \renewcommand{\headrule}{{\if@fancyplain\let\headrulewidth\plainheadrulewidth\fi
+        \hrule height 2pt width\headwidth
+        \vskip 0.5pt
+        \hrule height 1pt width\headwidth
+        }}
+}
+
+% -- 5. 摘要环境定义 --
+\newenvironment{cnabstract}[1]{
+    \clearpage
+    \addcontentsline{toc}{chapter}{摘\quad 要}
+    \markboth{摘\quad 要}{摘\quad 要}
+    \begin{center}
+        \vspace{22pt}
+        {\zihao{3}\heiti #1} \par
+        \vspace{22pt}
+        {\zihao{3}\heiti 摘\quad 要}
+    \end{center}
+    \vspace{22pt}
+    \par
+    \mainbodyformat
+    \setlength{\parindent}{2em}
+}{
+    \par
+}
+
+\newenvironment{enabstract}[1]{
+    \clearpage
+    \addcontentsline{toc}{chapter}{ABSTRACT}
+    \markboth{ABSTRACT}{ABSTRACT}
+    \begin{center}
+        \vspace{12pt}
+        {\zihao{3}\bfseries #1} \par
+        \vspace{12pt}
+        {\zihao{3}\bfseries ABSTRACT}
+    \end{center}
+    \vspace{12pt}
+    \par
+    \mainbodyformat
+    \setlength{\parindent}{2em}
+}{
+    \par
+}
+
+% -- PDF 书签和超链接 --
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0},
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    pdftitle={重庆工商大学硕士学位论文 LaTeX 模板},
+    pdfauthor={Your Name},
+    pdfsubject={硕士学位论文},
+    pdfkeywords={LaTeX, 模板, 重庆工商大学, 硕士论文}
+}
+
+% -- 正文开始 --
+\begin{document}
+
+% 设置正文默认格式：小四号字，22 磅行距
+\mainbodyformat
+\setlength{\parindent}{2em}
+
+% -- 封面 --
+\begin{titlepage}
+    % 封面使用对称页边距，不受单双页影响
+    \newgeometry{
+        left=25mm,
+        right=25mm,
+        top=30mm,
+        bottom=25mm
+    }
+    \centering
+    \thispagestyle{empty}
+
+    % 上部：校徽和单位代码
+    \noindent
+    \begin{minipage}[t]{0.4\textwidth}
+        \vspace{0pt}
+        \includegraphics[width=27.5mm]{assets/校徽.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \vspace{15pt}
+        \raggedleft
+        {\zihao{4}\songti
+            \begin{tabular}{cc}
+                单位代码           & 1XXXX       \\
+                \cline{2-2}
+                学\hspace{2em}号 & 20XX0000000 \\
+                \cline{2-2}
+            \end{tabular}
+        }
+    \end{minipage}
+
+    \vspace{20mm}
+
+    % 校名
+    \centering
+    \includegraphics[width=71mm]{assets/校名.png}
+    \vspace{10mm}
+
+    % 硕士专业学位论文
+    {\zihao{0}\CJKfontspec{YouYuan}[BoldFont=YouYuan, BoldFeatures={FakeBold=2.5}]\bfseries 硕士专业学位论文}
+    \vspace{15mm}
+
+    % 论文题目
+    {\zihao{2}\CJKfontspec{SimSun}[BoldFont=SimSun, BoldFeatures={FakeBold=2.5}]\bfseries
+        论文中文题目占位}
+
+    \vspace{15mm}
+
+    % 其他信息
+    {\zihao{-3}\songti
+        \begin{tabular}{ll}
+            论文作者：   & {作者姓名}             \\[6pt]
+            所在学院：   & {所在学院}             \\[6pt]
+            学科专业：   & {学科专业}             \\[6pt]
+            研究方向：   & {研究方向}             \\[6pt]
+            指导教师：   & {指导老师\quad 职称}     \\[6pt]
+            提交论文日期： & {20XX 年 X 月 X 日} \\[6pt]
+            论文答辩日期： & {20XX 年 X 月 X 日} \\
+        \end{tabular}
+    }
+
+    \par
+    \vspace*{\fill}
+
+    {\zihao{-3}\songti
+        中国\textbullet{} 重庆 \\
+        \vspace{2mm}
+        20XX 年 X 月
+    }
+
+\end{titlepage}
+\restoregeometry % 恢复正常的单双页边距设置
+
+% -- 目录页 --
+% 临时重新定义 plain 样式为空（目录首页用）
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\headrule}{}
+}
+\pagestyle{empty} % 目录页无页眉页脚
+\pagenumbering{Roman} % 重置页码并从罗马数字 I 开始（封面不计入页码）
+% 手动添加目录标题
+{\centering
+    {\zihao{-2}\heiti 目\quad 录}
+    \par
+    \vspace{22pt}
+}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+
+\clearpage
+
+% 恢复 plain 样式定义（用于后续章节首页）
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[CE]{\zihao{5}\songti 重庆工商大学硕士学位论文}
+    \fancyhead[CO]{\zihao{5}\songti \leftmark}
+    \fancyfoot[LE,RO]{\zihao{-5}\fontspec{Times New Roman}\thepage}
+    \renewcommand{\headrule}{{\if@fancyplain\let\headrulewidth\plainheadrulewidth\fi
+                \hrule height 2pt width\headwidth
+                \vskip 0.5pt
+                \hrule height 1pt width\headwidth
+            }}
+}
+\pagestyle{fancy}
+
+% -- 中文摘要页 --
+\pagenumbering{Roman}
+
+\begin{cnabstract}{论文中文题目占位}
+    这里是中文摘要示例。摘要应当独立成文，简明扼要地概括论文的研究背景、研究方法、主要结论和创新点，便于读者快速判断论文的核心价值。一般中文摘要字数控制在 500--800 字之间，具体要求请以学校最新的研究生学位论文写作规范为准。
+
+    在写作摘要时，建议遵循“背景—方法—结果—结论”的四段式结构。第一段简述选题背景与研究意义；第二段说明所采用的研究方法、数据来源与分析工具；第三段呈现核心实证结果或主要发现；第四段提炼结论并指出本研究的创新点与实践价值。
+
+    本模板提供了三线表、饼图、柱状图、折线图、公式、参考文献引用等常用元素的示例代码，作者可在正文章节中直接复用，省去重复造轮子的时间。
+
+    \vspace{22pt}
+    \noindent {\zihao{-4}\textbf{关键词：} 关键词一；关键词二；关键词三；关键词四；关键词五}
+\end{cnabstract}
+
+% -- 英文摘要页 --
+\begin{enabstract}{ENGLISH TITLE OF YOUR THESIS}
+
+    This is a placeholder for the English abstract. The abstract should briefly summarize the research background, methodology, key findings, and contributions of the thesis, enabling readers to quickly grasp its core value.
+
+    A recommended structure follows the ``Background--Method--Result--Conclusion'' pattern. The first paragraph introduces the research context; the second elaborates on the methods, data, and analytical tools; the third presents the empirical findings; and the last concludes with implications and innovations.
+
+    This template provides ready-to-use examples for three-line tables, pie charts, bar charts, line charts, equations, and bibliography citations, so authors can focus on their own research instead of formatting details.
+
+    \vspace{12pt}
+    \noindent {\zihao{-4}\textbf{Keywords:} Keyword One; Keyword Two; Keyword Three; Keyword Four; Keyword Five}
+\end{enabstract}
+
+
+% -- 主体部分 --
+\cleardoublepage
+\pagenumbering{arabic}
+\mainbodyformat
+
+\chapter{绪论}
+
+\section{研究背景与意义}
+
+\subsection{研究背景}
+
+这里是研究背景的示例段落。本模板基于重庆工商大学硕士学位论文写作规范整理，提供了页面边距、字体字号、行距、标题层级、页眉页脚、文武线、摘要、目录、参考文献等论文常用元素的格式定义，作者无需再为格式调整反复纠结。
+
+正文段落统一采用小四号宋体、22 磅行距，段首缩进 2 字符，引用文献以上角标方括号形式标注\cite{example_book}。在写作时，建议先把论文的主要章节结构搭好，再逐节填充内容。
+
+\subsection{研究意义}
+
+(1) 理论意义
+
+本节示范了三级标题（subsection）的使用方式。在论文中三级标题适合用来组织小节内部的并列要点，例如“理论意义”和“实践意义”。
+
+(2) 实践意义
+
+模板将常用样式封装为命令（如 \verb|\mainbodyformat|、\verb|\tablefont|、\verb|\chartfont|），便于在不同位置保持视觉一致。
+
+\section{研究方法与论文结构}
+
+本文采用文献研究法、案例研究法、比较研究法等多种方法。论文结构分为绪论、文献综述与理论基础、图表示例、公式与引用示例、结论五个部分。
+
+\chapter{图表示例}
+
+本章集中演示模板中常用的图表元素：三线表、饼图、柱状图、折线图，并附带简要说明，方便作者直接复制粘贴使用。
+
+\section{三线表}
+
+三线表是学术论文中最常见的表格形式，仅保留顶线、表头底线和底线三条横线。借助 \verb|booktabs| 宏包的 \verb|\toprule|、\verb|\midrule|、\verb|\bottomrule| 命令即可快速绘制。
+
+\begin{table}[H]
+    \centering
+    \begin{threeparttable}
+        \caption{某产品 2020--2024 年销售业绩示例表}
+        \label{tab:sales_demo}
+        {\tablefont
+            \begin{tabular}{lccccc}
+                \toprule
+                指标            & 2020年 & 2021年 & 2022年 & 2023年 & 2024年 \\
+                \midrule
+                销售收入（万元）       & 1200  & 1580  & 1850  & 2100  & 2480  \\
+                同比增长（\%）       & 12.5  & 31.7  & 17.1  & 13.5  & 18.1  \\
+                毛利率（\%）        & 28.4  & 30.1  & 29.6  & 28.2  & 30.5  \\
+                净利率（\%）        & 8.6   & 10.2  & 9.8   & 8.9   & 10.4  \\
+                市场占有率（\%）      & 5.2   & 6.8   & 7.5   & 8.3   & 9.1   \\
+                \bottomrule
+            \end{tabular}}
+        \begin{tablenotes}
+            \tablenote
+            \item 数据来源：示例数据，仅用于模板演示。
+        \end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+\section{饼图}
+
+饼图适合展示构成比例，建议在分类不超过 6 项时使用，否则可读性会下降。本模板使用 \verb|pgf-pie| 宏包绘制饼图。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \pie[
+            radius=2.6,
+            text=legend,
+            color={blue!55,orange!75,green!55!black,violet!55,red!55},
+            sum=auto,
+            after number=\%,
+            font=\chartfont
+        ]{35/产品 A,25/产品 B,18/产品 C,12/产品 D,10/其他}
+    \end{tikzpicture}
+    \caption{某公司各产品营收占比示例图}
+    \label{fig:pie_demo}
+\end{figure}
+
+\section{柱状图}
+
+柱状图适合用于不同类别之间的数值比较。下例展示了某产品近五年销售收入的柱状图，使用 \verb|pgfplots| 宏包绘制。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+                ybar,
+                width=0.86\textwidth,
+                height=0.46\textwidth,
+                bar width=18pt,
+                ymin=0,
+                ymax=3000,
+                xtick=data,
+                symbolic x coords={2020,2021,2022,2023,2024},
+                xlabel={年份},
+                ylabel={销售收入（万元）},
+                ymajorgrids=true,
+                grid style=dashed,
+                nodes near coords,
+                every node near coord/.append style={font=\tiny},
+                enlarge x limits=0.15,
+            ]
+            \addplot+[fill=blue!55,draw=blue!55] coordinates {(2020,1200) (2021,1580) (2022,1850) (2023,2100) (2024,2480)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{某产品 2020--2024 年销售收入柱状图示例}
+    \label{fig:bar_demo}
+\end{figure}
+
+\section{折线图}
+
+折线图适合展示指标随时间变化的趋势，也可在同一坐标系下绘制多条曲线进行对比。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+                width=0.86\textwidth,
+                height=0.48\textwidth,
+                xlabel={年份},
+                ylabel={数值},
+                symbolic x coords={2020,2021,2022,2023,2024},
+                xtick=data,
+                ymin=0,
+                ymax=40,
+                ymajorgrids=true,
+                grid style={dashed,gray!30},
+                legend style={at={(0.02,0.98)},anchor=north west,font=\chartfont,draw=gray!40,fill=white},
+            ]
+            \addplot+[
+                color=blue!70!black,
+                mark=*,
+                mark size=2.5pt,
+                line width=1.1pt,
+            ] coordinates {(2020,12.5) (2021,31.7) (2022,17.1) (2023,13.5) (2024,18.1)};
+            \addlegendentry{销售收入同比增长（\%）}
+            \addplot+[
+                color=orange!85!black,
+                mark=square*,
+                mark size=2.4pt,
+                line width=1.1pt,
+            ] coordinates {(2020,8.6) (2021,10.2) (2022,9.8) (2023,8.9) (2024,10.4)};
+            \addlegendentry{净利率（\%）}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{某产品业绩指标趋势折线图示例}
+    \label{fig:line_demo}
+\end{figure}
+
+\chapter{公式与引用示例}
+
+\section{行内公式与行间公式}
+
+行内公式直接嵌入文本，如 $E = mc^2$；行间公式则单独成行并自动编号，方便后文引用。例如，公式 \eqref{eq:demo_quadratic} 给出了一元二次方程的求根公式：
+
+\begin{equation}
+    \label{eq:demo_quadratic}
+    x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\end{equation}
+
+如需展示线性加权综合得分的计算方式，可使用公式 \eqref{eq:demo_score}：
+
+\begin{equation}
+    \label{eq:demo_score}
+    F_i = \sum_{j=1}^{n} w_j \cdot x'_{ij}
+\end{equation}
+
+其中，$F_i$ 表示第 $i$ 个样本的综合得分，$w_j$ 表示第 $j$ 项指标的权重，$x'_{ij}$ 表示标准化后的指标值。
+
+\section{参考文献引用}
+
+模板使用 \texttt{biblatex} 配合 \texttt{biber} 后端，并采用国标 \texttt{gb7714-2015} 引用样式。在正文中通过 \verb|\cite{key}| 引用条目，参考文献信息统一维护在 \texttt{references.bib} 中。
+
+例如，本模板示例中引用了一本图书\cite{example_book}、一篇期刊论文\cite{example_article}、一份在线资源\cite{example_online}。完整列表见文末参考文献章节。
+
+\section{图表交叉引用}
+
+正文中通过 \verb|\ref{label}| 即可引用前文出现过的图表与公式。例如，三线表示例见表~\ref{tab:sales_demo}，饼图示例见图~\ref{fig:pie_demo}，柱状图与折线图分别见图~\ref{fig:bar_demo} 与图~\ref{fig:line_demo}。
+
+\chapter{结论与展望}
+
+\section{主要结论}
+
+本模板汇总了重庆工商大学硕士学位论文写作规范中常用的格式要素，包括但不限于：
+
+(1) 封面、摘要、目录、正文、参考文献、致谢的整体页面布局；
+
+(2) 字体、字号、行距、缩进、标题层级、页眉页脚、文武线的统一定义；
+
+(3) 三线表、饼图、柱状图、折线图、公式、参考文献的示例代码。
+
+\section{使用建议}
+
+(1) 在正式撰写前，建议先通读本模板的目录与各章节示例，了解每种元素的写法；
+
+(2) 替换封面信息（学号、题目、作者、导师、日期等）后即可开始撰写正文；
+
+(3) 如需添加新的参考文献，请直接在 \texttt{references.bib} 中追加 BibTeX 条目，在正文中使用 \verb|\cite| 命令引用即可，无需手动维护参考文献列表。
+
+% -- 参考文献 --
+\clearpage
+\addcontentsline{toc}{chapter}{参考文献}
+\printbibliography[title=参考文献]
+
+
+% -- 致谢 --
+\clearpage
+\addcontentsline{toc}{chapter}{致谢}
+\markboth{致谢}{致谢}
+\begin{center}
+    {\zihao{3}\heiti 致\quad 谢}
+\end{center}
+\vspace{22pt}
+\mainbodyformat
+
+这里是致谢的示例段落。在论文写作过程中，作者通常会感谢导师的悉心指导、师长同窗的交流启发、家人朋友的支持陪伴，以及为本研究提供数据或访谈支持的相关单位与个人。
+
+请在论文最终定稿前，根据自己的真实经历认真撰写致谢，避免使用模板化、套话式的表达。
+
+\begin{flushright}
+    作者：作者姓名\\
+    20XX 年 X 月
+\end{flushright}
+\end{document}
